@@ -8,13 +8,10 @@ class CarPreprocessing:
     def clean_data(self, df):
         df = df.copy()
 
-        # توحيد أسماء الأعمدة
         df.columns = df.columns.str.replace(" ", "_")
 
-        # حذف الأعمدة غير المهمة
         df.drop(['ID', 'Random_notes'], axis=1, inplace=True, errors='ignore')
 
-        # تنظيف السعر
         df['Price'] = df['Price'].astype(str).str.replace('$','').str.replace(',','')
         df['Price'] = pd.to_numeric(df['Price'], errors='coerce')
 
